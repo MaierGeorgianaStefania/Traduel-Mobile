@@ -13,16 +13,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import ro.traduel.mobile.model.Language
 
 @Composable
 fun LanguageSelector(
     label: String,
+    languages: List<Language>,
     selectedLanguage: String,
     excludedLanguage: String,
     onLanguageSelected: (String) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
-    val languages = listOf("Română", "Engleză", "Germană")
 
     Column {
         Text(label)
@@ -31,14 +32,14 @@ fun LanguageSelector(
                 onClick = { expanded = true },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(selectedLanguage)
+                Text(languages.firstOrNull { it.value == selectedLanguage }?.displayName.orEmpty())
             }
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                languages.filter { it != excludedLanguage }.forEach { language ->
+                languages.filter { it.value != excludedLanguage }.forEach { language ->
                     DropdownMenuItem(
-                        text = { Text(language) },
+                        text = { Text(language.displayName) },
                         onClick = {
-                            onLanguageSelected(language)
+                            onLanguageSelected(language.value)
                             expanded = false
                         }
                     )
