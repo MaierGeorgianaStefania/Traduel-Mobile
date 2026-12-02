@@ -10,7 +10,9 @@ object ApiClient {
 
     val api: TraduelApi by lazy {
         val client = OkHttpClient.Builder()
-            .callTimeout(15, TimeUnit.SECONDS)
+            .connectTimeout(10, TimeUnit.SECONDS)
+            .readTimeout(180, TimeUnit.SECONDS)
+            .callTimeout(180, TimeUnit.SECONDS)
             .build()
 
         Retrofit.Builder()

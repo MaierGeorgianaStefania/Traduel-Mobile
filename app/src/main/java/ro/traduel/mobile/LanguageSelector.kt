@@ -21,6 +21,7 @@ fun LanguageSelector(
     languages: List<Language>,
     selectedLanguage: String,
     excludedLanguage: String,
+    enabled: Boolean = true,
     onLanguageSelected: (String) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
@@ -30,6 +31,7 @@ fun LanguageSelector(
         Box {
             OutlinedButton(
                 onClick = { expanded = true },
+                enabled = enabled,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(languages.firstOrNull { it.value == selectedLanguage }?.displayName.orEmpty())
